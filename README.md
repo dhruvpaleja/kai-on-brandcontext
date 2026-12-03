@@ -29,4 +29,7 @@ npm install && npm test && npm run dev
 npm run check -- https://bc-dashboard-9n1.pages.dev/   # exit 1 = still indexable
 ```
 
+## What the agent got wrong here
+The first deploy went green, but every row of the live table said "Could not reach it". Next.js rejects `cache: "no-store"` fetches during a static build, and a catch-all in the page swallowed the error. I caught it by reading the deployed HTML instead of trusting CI. Fix: drop the option and log failures to the Actions run (commit history shows both).
+
 Built with Claude Code; I reviewed every diff. Not affiliated with BrandContext; the design borrows brandcontext.ai's tokens as a compliment.

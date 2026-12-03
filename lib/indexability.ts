@@ -107,7 +107,7 @@ export type CheckResult = Signals & Verdict & { checkedAt: string };
 /** Network part. Six-second timeout, no redirect following, nothing but allowlisted hosts. */
 export async function check(target: Target, fetchImpl: typeof fetch = fetch): Promise<CheckResult> {
   const { url } = target;
-  const opts = { redirect: "manual" as const, signal: AbortSignal.timeout(6000), cache: "no-store" as const };
+  const opts = { redirect: "manual" as const, signal: AbortSignal.timeout(6000) };
   const res = await fetchImpl(url.toString(), opts);
   const html = res.status < 300 ? await res.text() : "";
   let robotsTxt: string | null = null;

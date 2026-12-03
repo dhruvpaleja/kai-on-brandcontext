@@ -20,7 +20,8 @@ async function runChecks() {
       if ("error" in target) return { ...t, error: target.error };
       try {
         return { ...t, result: await check(target) };
-      } catch {
+      } catch (e) {
+        console.error(`check failed for ${t.url}:`, e); // shows up in the Actions log
         return { ...t, error: "Could not reach it just now" };
       }
     }),
@@ -337,6 +338,11 @@ export default async function Page() {
           </div>
           <p className="rule">
             How I work: <em>test where it ships</em>, and turn every agent mistake into a rule in CLAUDE.md or a skill.
+          </p>
+          <p className="sub" style={{ marginTop: 26, marginBottom: 0 }}>
+            It happened on this page too. CI went green while every live check above had silently failed: Next.js rejects{" "}
+            <code>cache: &quot;no-store&quot;</code> fetches in a static build, and the agent&apos;s catch-all hid it. I
+            caught it by reading the deployed HTML, not the green tick. The catch now logs to the Actions run.
           </p>
           <div className="built">
             <span className="chip">This page: Next.js 16 App Router</span>
