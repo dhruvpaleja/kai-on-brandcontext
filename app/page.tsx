@@ -1,7 +1,8 @@
 import { check, validateTarget, type CheckResult } from "@/lib/indexability";
 import NavTheme from "@/components/NavTheme";
 
-export const dynamic = "force-dynamic"; // the live check below re-runs on every load
+// Static export: the check below runs at build time, and GitHub Actions rebuilds daily.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const REPO = "https://github.com/dhruvpaleja/kai-on-brandcontext";
 const CAPTURED = "4 Dec 2026, 01:55–02:00 IST";
@@ -53,8 +54,8 @@ function Network() {
 function Shot({ src, alt, caption, href }: { src: string; alt: string; caption: string; href?: string }) {
   return (
     <figure>
-      <a href={src} target="_blank" rel="noreferrer">
-        <img src={src} alt={alt} loading="lazy" />
+      <a href={BASE + src} target="_blank" rel="noreferrer">
+        <img src={BASE + src} alt={alt} loading="lazy" />
       </a>
       <figcaption>
         <span>{caption}</span>
@@ -116,7 +117,7 @@ export default async function Page() {
           <div className="trust">
             <span>Captured from real chats</span>
             <span>Every claim linked to its source</span>
-            <span>Root cause re-checked live</span>
+            <span>Root cause re-checked daily</span>
           </div>
         </div>
       </section>
@@ -184,7 +185,7 @@ export default async function Page() {
           </blockquote>
           <p className="sub">
             That pitch is still public. brandcontext.ai hides its internal pages well (robots.txt plus noindex on{" "}
-            <code>/eventshowcase</code>), but two older decks on pages.dev have neither. Checked live on this page load:
+            <code>/eventshowcase</code>), but two older decks on pages.dev have neither. Re-checked by a daily build:
           </p>
           <table className="live-check">
             <thead>
@@ -226,8 +227,8 @@ export default async function Page() {
             </tbody>
           </table>
           <p className="checked">
-            Checked {checkedAt} by <code>lib/indexability.ts</code> · also at <code>/api/check?url=…</code> · when both
-            decks say “No”, this is fixed.
+            Last checked {checkedAt} by <code>lib/indexability.ts</code> in a GitHub Actions build that reruns daily ·
+            when both decks say “No”, this is fixed.
           </p>
           <div className="evidence two">
             <Shot src="/evidence/deck-dashboard.webp" alt="Old BrandContext dashboard deck" caption="bc-dashboard-9n1.pages.dev" href="https://bc-dashboard-9n1.pages.dev/" />
@@ -340,7 +341,8 @@ export default async function Page() {
           <div className="built">
             <span className="chip">This page: Next.js 16 App Router</span>
             <span className="chip">TypeScript</span>
-            <span className="chip">Server-side live check, allowlisted hosts, 6s timeout</span>
+            <span className="chip">Daily GitHub Actions rebuild re-runs the check</span>
+            <span className="chip">Tests gate every deploy</span>
             <span className="chip">19 Vitest tests</span>
             <span className="chip">Built with Claude Code, every diff reviewed</span>
           </div>

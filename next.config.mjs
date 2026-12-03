@@ -1,2 +1,3 @@
 /** @type {import('next').NextConfig} */
-export default { poweredByHeader: false };
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export default { output: "export", basePath: base, poweredByHeader: false, images: { unoptimized: true } };
